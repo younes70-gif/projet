@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# guessinggame.sh
+# Classic guessing game: guess how many files are in the current directory.
+# Contains: a function, a loop, and conditional checks.
+# Lines: this file is intentionally >20 lines and <50 lines.
+
+get_file_count() {
+  # Count non-directory entries in current directory (one per line)
+  # Using ls -1 keeps it simple for the assignment expectations
+  echo "$(ls -1 | wc -l | tr -d ' ')"
+}
+
+prompt_guess() {
+  # Ask user for a guess and store it in global variable 'guess'
+  echo -n "How many files are in the current directory? "
+  read guess
+}
+
+is_valid_number() {
+  # check if argument is a non-negative integer
+  [[ "$1" =~ ^[0-9]+$ ]]
+}
+
+# ---- main ----
+file_count=$(get_file_count)
+guess=-1
+
+echo "Welcome to the Guessing Game!"
+echo "Guess the number of files in this directory."
+echo "------------------------------------------------"
+
+while true; do
+  prompt_guess
+
+  # Validate input
+  if ! is_valid_number "$guess"; then
+    echo "Please enter a non-negative integer."
+    continue
+  fi
+
+  if [[ $guess -lt $file_count ]]; then
+    echo "Too low — try again."
+  elif [[ $guess -gt $file_count ]]; then
+    echo "Too high — try again."
+  else
+    echo "Congratulations! You guessed correctly: $file_count"
+    break
+  fi
+done
